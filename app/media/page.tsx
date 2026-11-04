@@ -113,7 +113,7 @@ const localMedia = [
     date: "~2019",
     description:
       "Coverage of the launch of Mindful Measures and the Real Time Resume platform — cloud-based metrics on job skill levels for employers.",
-    url: "https://wisconsintechnologycouncil.com/milwaukee-business-journal-milwaukee-entrepreneur-plans-to-launch-tech-company/",
+    url: "https://web.archive.org/web/20240714194800/https://wisconsintechnologycouncil.com/milwaukee-business-journal-milwaukee-entrepreneur-plans-to-launch-tech-company/",
     accent: "bg-cyan-500",
   },
   {

@@ -110,7 +110,7 @@ export const ECOSYSTEM_ENTITIES: EcosystemEntity[] = [
     ],
     metric:
       "13 classrooms covering legal, financial, operations, scaling & exit planning",
-    url: "https://www.skool.com/blackwealth",
+    url: "https://www.jointhebes.com",
   },
   {
     num: "07",

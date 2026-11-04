@@ -94,7 +94,7 @@ export default function Footer() {
               </a>
               <p>Cozy Cruisers</p>
               <a
-                href="https://www.skool.com/blackwealth"
+                href="https://www.jointhebes.com"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="block hover:text-gold transition-colors"
