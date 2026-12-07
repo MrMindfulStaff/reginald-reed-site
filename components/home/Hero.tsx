@@ -37,7 +37,7 @@ export default function Hero() {
           >
             Founder & CEO · The Mindful Companies · Milwaukee 53206
           </motion.p>
-          <h1 id="hero-title" className="font-display text-[clamp(48px,8.2vw,124px)] leading-[0.94] tracking-[-0.02em] text-paper">
+          <h1 id="hero-title" className="font-display text-[clamp(40px,5.8vw,92px)] leading-[0.94] tracking-[-0.02em] text-paper">
             {["Building a", "closed-loop economy", "for working people."].map((line, i) => (
               <span key={i} className="block overflow-hidden pb-[0.06em]">
                 <motion.span
