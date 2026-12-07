@@ -216,12 +216,12 @@ export default function Contact() {
                     LinkedIn
                   </span>
                   <a
-                    href="https://www.linkedin.com/in/reginald-reed-jr-01862368/"
+                    href="https://www.linkedin.com/in/reginaldreedjr/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="hover:text-gold transition-colors"
                   >
-                    linkedin.com/in/reginald-reed-jr
+                    linkedin.com/in/reginaldreedjr
                   </a>
                 </p>
               </div>
