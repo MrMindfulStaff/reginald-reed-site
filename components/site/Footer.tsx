@@ -2,6 +2,10 @@ import Link from "next/link";
 import Image from "next/image";
 import { NAV, PERSON, STATIONS } from "@/lib/site";
 
+// Left out of the footer's company list at his request (7 Dec 2026): Nana's Cozy Corner & Cozy Cruisers (care)
+// and Mindful real estate (house). The Loop section on the home page still shows all six stations.
+const FOOTER_HIDDEN = ["care", "house"];
+
 export default function Footer() {
   return (
     <footer className="relative border-t border-white/[.06] bg-ink">
@@ -40,7 +44,7 @@ export default function Footer() {
           <div>
             <p className="eyebrow mb-4">The companies</p>
             <ul className="space-y-2 text-[14px] text-mute">
-              {STATIONS.map((s) => (
+              {STATIONS.filter((s) => !FOOTER_HIDDEN.includes(s.id)).map((s) => (
                 <li key={s.id}>
                   {s.links?.[0] ? (
                     <a href={s.links[0].href} target="_blank" rel="noopener noreferrer" className="transition hover:text-paper">
