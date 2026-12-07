@@ -25,10 +25,10 @@ const surplusAllocation = [
 ];
 
 const metrics = [
-  { value: "525+", label: "Individuals Trained" },
+  { value: "543+", label: "Individuals Trained" },
   { value: "~90%", label: "Graduation Rate" },
   { value: "~85%", label: "Job Placement Rate" },
-  { value: "$60M+", label: "Cumulative Wages Generated" },
+  { value: "$65M+", label: "Cumulative Wages Generated" },
   { value: "9", label: "Years Operating" },
 ];
 
@@ -762,7 +762,7 @@ export default function Research() {
             findings, and frameworks on the Insights page.
           </p>
           <Link
-            href="/blog"
+            href="/writing"
             className="inline-block px-10 py-4 bg-gold text-obsidian font-semibold text-sm uppercase tracking-wider hover:bg-gold-light transition-colors"
           >
             Read Insights →

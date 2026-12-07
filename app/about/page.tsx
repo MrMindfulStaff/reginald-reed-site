@@ -1,172 +1,183 @@
-"use client";
+import type { Metadata } from "next";
+import Link from "next/link";
+import PageHero from "@/components/site/PageHero";
+import Reveal from "@/components/site/Reveal";
+import { RECOGNITION, RECORD, STATIONS } from "@/lib/site";
 
-import Image from "next/image";
-import AnimatedSection, {
-  StaggerContainer,
-  StaggerItem,
-} from "@/components/AnimatedSection";
+export const metadata: Metadata = {
+  title: "About",
+  description:
+    "Reginald Reed Jr. grew up in Milwaukee's 53206, spent twenty-three years in the trades, and built the Mindful Companies: six companies designed as one closed loop for working people.",
+};
 
-const timeline = [
+const ARC = [
   {
-    year: "53206",
-    title: "The Foundation",
-    text: "Born and raised in the most incarcerated zip code in America. No degree. No connections. No blueprint. But a mind that saw systems where others saw chaos.",
+    k: "53206",
+    t: "Where it starts",
+    v: "Born and raised in Milwaukee's 53206, one of the most incarcerated zip codes in America. No degree, no connections, no blueprint.",
   },
   {
-    year: "Vision",
-    title: "Seeing the System",
-    text: "Recognized that poverty isn't a personal failing — it's a system. And you can't beat a system with a program. You beat it with better infrastructure.",
+    k: "The trades",
+    t: "Twenty-three years of building",
+    v: "Years on job sites taught me how things are built, and how people fall out of a system that was never built for them.",
   },
   {
-    year: "Build",
-    title: "The Mindful Group",
-    text: "Launched zero-tuition workforce training — CNA, CBRF, and construction programs — proving that community investment compounds when you remove barriers.",
+    k: "Train",
+    t: "The Mindful Group",
+    v: "A 501(c)(3) delivering zero-tuition training for careers in healthcare and the building trades. 543+ people trained.",
   },
   {
-    year: "Scale",
-    title: "The Ecosystem Emerges",
-    text: "Built Mindful Staffing, Nana's Cozy Corner, Cozy Cruisers, and Mindful Measures — each entity solving a barrier that breaks the pipeline for the others.",
+    k: "Place",
+    t: "Mindful Staffing Solutions",
+    v: "Training without a job is waste, so we built the pipeline from graduation to paycheck. $65M+ in wages generated.",
   },
   {
-    year: "525+",
-    title: "Impact at Scale",
-    text: "Trained over 525 people, generated $60M+ in wages, and proved that integrated systems design is the architecture for reversing poverty.",
+    k: "Remove barriers",
+    t: "Childcare, transport, homes",
+    v: "Nana's Cozy Corner, Cozy Cruisers and our real estate work close the gaps that knock working parents out: care, a ride, a home.",
   },
   {
-    year: "REIGN",
-    title: "Intelligence Layer",
-    text: "Designed the REIGN AI platform through Mindful Measures — bringing cognitive architecture and decision intelligence to workforce operations.",
+    k: "Power",
+    t: "Mindful Measures",
+    v: "Our software company. REIGN, Executive Intelligence, Milele Rose, Victoria, Curbside and the BES platform began as tools for our own companies.",
   },
   {
-    year: "Now",
-    title: "Expanding the Architecture",
-    text: "Researching Stellar Engine economics, bank-free homeownership, and scaling liberation infrastructure beyond Milwaukee. The model is the message.",
+    k: "Now",
+    t: "The loop, for anyone",
+    v: "The systems that run our loop now run other businesses. The model is written down so it can be built again beyond Milwaukee.",
   },
 ];
 
-export default function About() {
+const ROLES = [
+  {
+    k: "Systems designer",
+    v: "I think in loops, not silos: organizations, economic models and workforce pipelines where the output of one part becomes the input of the next.",
+  },
+  {
+    k: "Builder of AI systems",
+    v: "Multi-agent staff, assistants that answer from an organization's own records, and the platforms they live in. Built, not bought.",
+  },
+  {
+    k: "Community builder",
+    v: "Coalitions, employer partnerships and the funding mechanisms that turn obligations into investment in the neighborhood.",
+  },
+];
+
+export default function AboutPage() {
   return (
     <>
-      {/* Hero */}
-      <section className="pt-32 pb-24">
-        <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-5 gap-12 items-center">
-          {/* Text — 3 cols */}
-          <AnimatedSection className="md:col-span-3">
-            <p className="text-gold text-sm uppercase tracking-[0.3em] mb-6">
-              Origin Story
-            </p>
-            <h1 className="text-4xl md:text-6xl font-heading text-ivory leading-tight mb-8">
-              No Degree. No Blueprint.
-              <br />
-              <span className="text-gold">No Excuses.</span>
-            </h1>
-            <p className="text-silver text-lg md:text-xl leading-relaxed">
-              I didn&apos;t study systems design in a university. I learned it
-              by surviving inside a broken system and deciding to build a better
-              one. Every entity in the House Reed ecosystem exists because I
-              watched someone fail — not from lack of effort, but from lack of
-              infrastructure.
-            </p>
-          </AnimatedSection>
+      <PageHero
+        eyebrow="About · Reginald Reed Jr."
+        title="No degree. No blueprint."
+        accent="A better system instead."
+        lede={
+          <p>
+            I didn&apos;t study systems design at a university. I learned it inside a broken system, and decided to build a better
+            one. Every company in the loop exists because I watched someone fail, not for lack of effort, but for lack of
+            infrastructure.
+          </p>
+        }
+      />
 
-          {/* Photo — 2 cols */}
-          <AnimatedSection delay={0.3} className="md:col-span-2 hidden md:block">
-            <div className="relative">
-              <div className="absolute -bottom-4 -left-4 w-full h-full border-2 border-gold/20" />
-              <div className="relative overflow-hidden">
-                <Image
-                  src="/images/reginald-standing.jpg"
-                  alt="Reginald Reed Jr."
-                  width={500}
-                  height={700}
-                  className="w-full h-auto object-cover grayscale-[20%]"
-                  priority
-                />
-                <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-obsidian to-transparent" />
+      <section className="pb-24">
+        <div className="mx-auto grid max-w-[1400px] gap-12 px-5 md:px-8 lg:grid-cols-12 lg:gap-16">
+          <Reveal className="lg:col-span-5">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[24px] border border-white/[.08] lg:sticky lg:top-28">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/images/reginald-portrait.jpg" alt="Reginald Reed Jr." className="h-full w-full object-cover grayscale-[15%]" />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 p-6">
+                <p className="font-mono text-[10.5px] uppercase tracking-[.2em] text-gold">Founder & CEO · The Mindful Companies</p>
+                <p className="mt-1 text-[14px] text-paper/85">Milwaukee, Wisconsin · Dad</p>
               </div>
             </div>
-          </AnimatedSection>
-        </div>
-      </section>
+          </Reveal>
 
-      {/* Identity */}
-      <section className="py-24 bg-obsidian-light">
-        <StaggerContainer className="max-w-6xl mx-auto px-6 grid md:grid-cols-3 gap-12">
-          {[
-            {
-              title: "Systems Designer",
-              text: "I think in ecosystems, not silos. I design organizational architectures, economic models, workforce pipelines, and governance frameworks where outputs from one component become inputs for another.",
-            },
-            {
-              title: "AI Architect",
-              text: "I design and build custom AI intelligence systems — council logic architectures, multi-agent decision frameworks, and the REIGN platform. I don't use AI. I build AI infrastructure.",
-            },
-            {
-              title: "Community Builder",
-              text: "I design workforce development models, navigate municipal policy, build coalition networks, and architect funding mechanisms that convert compliance obligations into community investment.",
-            },
-          ].map((item) => (
-            <StaggerItem key={item.title}>
-              <div className="border border-gold/10 p-8 hover:border-gold/30 transition-colors h-full">
-                <h3 className="text-gold font-heading text-xl mb-4">
-                  {item.title}
-                </h3>
-                <p className="text-silver text-sm leading-relaxed">
-                  {item.text}
-                </p>
-              </div>
-            </StaggerItem>
-          ))}
-        </StaggerContainer>
-      </section>
-
-      {/* Timeline */}
-      <section className="py-24">
-        <div className="max-w-4xl mx-auto px-6">
-          <AnimatedSection className="mb-16 text-center">
-            <h2 className="text-3xl md:text-4xl font-heading text-ivory">
-              The Arc
-            </h2>
-          </AnimatedSection>
-          <div className="space-y-0">
-            {timeline.map((t, i) => (
-              <AnimatedSection key={i} delay={i * 0.1}>
-                <div className="flex gap-8 group">
-                  <div className="flex flex-col items-center">
-                    <div className="w-12 h-12 rounded-full border-2 border-gold/40 group-hover:border-gold flex items-center justify-center text-gold text-xs font-semibold transition-colors shrink-0">
-                      {t.year}
-                    </div>
-                    {i < timeline.length - 1 && (
-                      <div className="w-px flex-1 bg-gold/10 group-hover:bg-gold/30 transition-colors" />
-                    )}
-                  </div>
-                  <div className="pb-12">
-                    <h3 className="text-ivory font-heading text-lg mb-2 group-hover:text-gold transition-colors">
-                      {t.title}
-                    </h3>
-                    <p className="text-silver text-sm leading-relaxed">
-                      {t.text}
-                    </p>
-                  </div>
-                </div>
-              </AnimatedSection>
-            ))}
+          <div className="lg:col-span-7">
+            <p className="font-mono text-[11px] uppercase tracking-[.22em] text-dim">The arc</p>
+            <ol className="relative mt-8 border-l border-gold/25">
+              {ARC.map((a, i) => (
+                <li key={a.k} className="relative pb-12 pl-8 last:pb-0 md:pl-12">
+                  <span className="absolute -left-[5px] top-2 h-[9px] w-[9px] rounded-full bg-gold shadow-[0_0_16px_rgba(201,164,106,.7)]" />
+                  <Reveal delay={i * 0.03}>
+                    <p className="font-mono text-[11px] uppercase tracking-[.22em] text-gold">{a.k}</p>
+                    <h2 className="mt-2 font-display text-[clamp(28px,2.8vw,40px)] leading-[1.02] text-paper">{a.t}</h2>
+                    <p className="mt-3 max-w-[560px] text-[16px] leading-relaxed text-mute">{a.v}</p>
+                  </Reveal>
+                </li>
+              ))}
+            </ol>
           </div>
         </div>
       </section>
 
-      {/* Quote */}
-      <section className="py-24 bg-obsidian-light">
-        <AnimatedSection className="max-w-3xl mx-auto px-6 text-center">
-          <p className="text-2xl md:text-3xl font-heading text-ivory leading-relaxed mb-6">
-            &ldquo;The question isn&apos;t how do we help more people. It&apos;s
-            how do we build infrastructure that makes help
-            unnecessary.&rdquo;
-          </p>
-          <p className="text-gold text-sm uppercase tracking-wider">
-            — Reginald Reed Jr.
-          </p>
-        </AnimatedSection>
+      <section className="border-y border-white/[.06] bg-ink-2/50">
+        <div className="mx-auto grid max-w-[1400px] grid-cols-2 lg:grid-cols-4">
+          {RECORD.map((r) => (
+            <div key={r.label} className="px-5 py-12 md:px-8">
+              <p className="font-display text-[clamp(40px,4.6vw,68px)] leading-none text-gold-grad">
+                {r.prefix}
+                {r.decimals ? r.value.toFixed(r.decimals) : r.value}
+                {r.suffix}
+              </p>
+              <p className="mt-3 max-w-[240px] text-[13.5px] leading-snug text-mute">{r.label}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="py-28">
+        <div className="mx-auto max-w-[1400px] px-5 md:px-8">
+          <Reveal>
+            <p className="eyebrow mb-5">How I work</p>
+            <h2 className="max-w-[900px] font-display text-[clamp(36px,4.6vw,68px)] leading-[1] text-paper">
+              Three roles, <span className="italic text-gold-grad">one practice.</span>
+            </h2>
+          </Reveal>
+          <div className="mt-14 grid gap-px overflow-hidden rounded-[22px] border border-white/[.07] bg-white/[.06] md:grid-cols-3">
+            {ROLES.map((r, i) => (
+              <Reveal key={r.k} delay={i * 0.06} className="bg-ink p-7 md:p-9">
+                <p className="font-display text-[30px] italic leading-none text-gold-hi">{r.k}</p>
+                <p className="mt-4 text-[15px] leading-relaxed text-mute">{r.v}</p>
+              </Reveal>
+            ))}
+          </div>
+
+          <div className="mt-24 grid gap-14 lg:grid-cols-12">
+            <Reveal className="lg:col-span-7">
+              <blockquote className="font-display text-[clamp(32px,3.8vw,56px)] leading-[1.08] text-paper">
+                <span className="text-gold">“</span>Poverty is a system. You can&apos;t defeat a system with a program.{" "}
+                <span className="italic text-gold-grad">You defeat it with a better system.</span>
+                <span className="text-gold">”</span>
+              </blockquote>
+              <div className="mt-10 flex flex-wrap gap-3">
+                <Link href="/#loop" className="rounded-full bg-gold px-6 py-3 text-[14.5px] font-medium text-ink transition hover:bg-gold-hi">
+                  Walk the loop
+                </Link>
+                <Link href="/research" className="rounded-full border border-white/15 px-6 py-3 text-[14.5px] text-paper transition hover:border-gold/60">
+                  Read the research
+                </Link>
+              </div>
+            </Reveal>
+            <Reveal className="lg:col-span-5" delay={0.08}>
+              <p className="font-mono text-[11px] uppercase tracking-[.22em] text-dim">Recognition</p>
+              <ul className="mt-5 divide-y divide-white/[.06] border-y border-white/[.06]">
+                {RECOGNITION.map((r) => (
+                  <li key={r.title} className="flex items-baseline justify-between gap-6 py-4">
+                    <span className="font-display text-[24px] leading-none text-paper">{r.title}</span>
+                    <span className="text-right text-[13px] text-mute">
+                      {r.by}
+                      {r.year && <span className="ml-3 font-mono text-gold">{r.year}</span>}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-6 text-[13.5px] leading-relaxed text-dim">
+                The six stations of the loop: {STATIONS.map((s) => s.verb).join(", ")}.
+              </p>
+            </Reveal>
+          </div>
+        </div>
       </section>
     </>
   );

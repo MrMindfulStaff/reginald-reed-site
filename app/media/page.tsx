@@ -1,21 +1,29 @@
 "use client";
 
 import Link from "next/link";
-import AnimatedSection, {
-  StaggerContainer,
-  StaggerItem,
-} from "@/components/AnimatedSection";
+import PageHero from "@/components/site/PageHero";
+import Reveal from "@/components/site/Reveal";
+import { TALKS } from "@/lib/site";
 
 const awards = [
   {
     name: "40 Under 40",
     org: "Milwaukee Business Journal",
-    year: "2018",
+    year: "2019",
     description:
       "Recognized as one of Milwaukee's top young leaders making a difference in business and community.",
     url: "https://wtmj.com/news/2019/01/10/mbjs-40-under-40-reginald-reed-jr/",
     color: "text-amber-400",
     borderColor: "border-amber-400/30",
+  },
+  {
+    name: "Power Broker",
+    org: "Milwaukee Business Journal",
+    year: "2019",
+    description: "Named a Power Broker by the Milwaukee Business Journal.",
+    url: "",
+    color: "",
+    borderColor: "",
   },
   {
     name: "Future 50",
@@ -167,321 +175,111 @@ const communityFeatures = [
   },
 ];
 
-const speakingTopics = [
-  {
-    title: "Systems Design for Social Impact",
-    desc: "How to architect interconnected organizations that compound community investment instead of fragmenting it.",
-  },
-  {
-    title: "From 53206 to $60M",
-    desc: "The real story of building liberation infrastructure without a degree, without a blueprint, from America's most incarcerated zip code.",
-  },
-  {
-    title: "AI Architecture for Operations",
-    desc: "Building cognitive intelligence systems (REIGN) for workforce development — council logic, multi-agent design, decision frameworks.",
-  },
-  {
-    title: "Reversing Urban Poverty",
-    desc: "Why programs fail and infrastructure succeeds. The economic architecture behind removing barriers at the system level.",
-  },
-  {
-    title: "The Stellar Engine Model",
-    desc: "A self-reinforcing economic framework where training, employment, childcare, transport, and technology entities feed each other.",
-  },
-  {
-    title: "Bank-Free Wealth Building",
-    desc: "Alternative pathways to homeownership and asset building for communities excluded from traditional banking systems.",
-  },
-];
-
-export default function Media() {
+export default function MediaPage() {
+  const press = [...nationalMedia, ...localMedia];
   return (
     <>
-      {/* Hero */}
-      <section className="pt-32 pb-16">
-        <AnimatedSection className="max-w-5xl mx-auto px-6">
-          <p className="text-gold text-sm uppercase tracking-[0.3em] mb-6">
-            Media &amp; Speaking
-          </p>
-          <h1 className="text-4xl md:text-6xl font-heading text-ivory leading-tight mb-8">
-            In the <span className="text-gold">Press</span>
-          </h1>
-          <p className="text-silver text-lg max-w-3xl">
-            From NPR national coverage to Milwaukee&apos;s local newsrooms — the
-            work speaks for itself. Featured across radio, print, and digital
-            media for workforce innovation, systems design, and building
-            liberation infrastructure from 53206.
-          </p>
-        </AnimatedSection>
-      </section>
+      <PageHero
+        eyebrow="Media"
+        title="In the press,"
+        accent="and on the stage."
+        lede={<p>Recognition, coverage and the talks I give on systems design, workforce and AI as human infrastructure.</p>}
+      />
 
-      {/* Awards */}
-      <section className="py-20 bg-obsidian-light">
-        <div className="max-w-6xl mx-auto px-6">
-          <AnimatedSection className="text-center mb-16">
-            <p className="text-gold text-sm uppercase tracking-[0.3em] mb-4">
-              Recognition
-            </p>
-            <h2 className="text-3xl md:text-4xl font-heading text-ivory">
-              Awards &amp; Honors
-            </h2>
-          </AnimatedSection>
-
-          <StaggerContainer
-            className="grid md:grid-cols-3 gap-8"
-            staggerDelay={0.15}
-          >
-            {awards.map((a) => (
-              <StaggerItem key={a.name}>
+      <section className="pb-24">
+        <div className="mx-auto max-w-[1400px] px-5 md:px-8">
+          <p className="font-mono text-[11px] uppercase tracking-[.22em] text-dim">Recognition</p>
+          <div className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+            {awards.map((a, i) => (
+              <Reveal key={a.name} delay={i * 0.05}>
                 <a
-                  href={a.url}
+                  href={a.url || undefined}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`block border ${a.borderColor} hover:border-gold/50 p-8 transition-all duration-300 group h-full`}
+                  className="group flex h-full flex-col rounded-[20px] border border-white/[.07] bg-ink-2 p-6 transition hover:border-gold/40"
                 >
-                  <div className="flex items-center justify-between mb-6">
-                    <span
-                      className={`${a.color} text-4xl font-heading leading-none`}
-                    >
-                      {a.year}
-                    </span>
-                    <span className="text-gold/30 text-xs uppercase tracking-wider group-hover:text-gold/60 transition-colors">
-                      View →
-                    </span>
-                  </div>
-                  <h3 className="text-ivory font-heading text-xl mb-2 group-hover:text-gold transition-colors">
-                    {a.name}
-                  </h3>
-                  <p className="text-gold/70 text-sm mb-4">{a.org}</p>
-                  <p className="text-silver text-sm leading-relaxed">
-                    {a.description}
-                  </p>
+                  <span className="font-mono text-[12px] text-gold">{a.year}</span>
+                  <span className="mt-6 font-display text-[32px] leading-[1] text-paper transition group-hover:text-gold-hi">{a.name}</span>
+                  <span className="mt-2 text-[13px] text-dim">{a.org}</span>
+                  <span className="mt-4 text-[14px] leading-relaxed text-mute">{a.description}</span>
                 </a>
-              </StaggerItem>
-            ))}
-          </StaggerContainer>
-        </div>
-      </section>
-
-      {/* National Media */}
-      <section className="py-20">
-        <div className="max-w-6xl mx-auto px-6">
-          <AnimatedSection className="mb-16">
-            <p className="text-gold text-sm uppercase tracking-[0.3em] mb-4">
-              National Coverage
-            </p>
-            <h2 className="text-3xl md:text-4xl font-heading text-ivory">
-              On the National Stage
-            </h2>
-          </AnimatedSection>
-
-          <div className="space-y-6">
-            {nationalMedia.map((item, i) => (
-              <AnimatedSection key={item.title} delay={i * 0.1}>
-                <a
-                  href={item.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block border border-gold/10 hover:border-gold/30 transition-all duration-300 group"
-                >
-                  <div className="flex flex-col md:flex-row">
-                    {/* Accent bar */}
-                    <div
-                      className={`${item.accent} w-full md:w-2 h-2 md:h-auto shrink-0`}
-                    />
-                    <div className="p-8 md:p-10 flex-1">
-                      <div className="flex flex-wrap items-center gap-3 mb-4">
-                        <span className="text-ivory text-xs font-semibold uppercase tracking-wider bg-white/10 px-3 py-1">
-                          {item.sourceTag}
-                        </span>
-                        {item.date && (
-                          <span className="text-silver/60 text-sm">
-                            {item.date}
-                          </span>
-                        )}
-                      </div>
-                      <h3 className="text-xl md:text-2xl font-heading text-ivory group-hover:text-gold transition-colors mb-3">
-                        {item.title}
-                      </h3>
-                      <p className="text-silver text-sm leading-relaxed mb-4">
-                        {item.description}
-                      </p>
-                      <div className="flex items-center justify-between">
-                        <span className="text-silver/50 text-xs">
-                          {item.source}
-                        </span>
-                        <span className="text-gold/40 text-sm group-hover:text-gold transition-colors">
-                          Read Full Article →
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </a>
-              </AnimatedSection>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Local & Business Media */}
-      <section className="py-20 bg-obsidian-light">
-        <div className="max-w-6xl mx-auto px-6">
-          <AnimatedSection className="mb-16">
-            <p className="text-gold text-sm uppercase tracking-[0.3em] mb-4">
-              Milwaukee &amp; Regional
-            </p>
-            <h2 className="text-3xl md:text-4xl font-heading text-ivory">
-              Local Coverage
+      <section className="border-t border-white/[.06] py-24">
+        <div className="mx-auto max-w-[1400px] px-5 md:px-8">
+          <Reveal>
+            <h2 className="font-display text-[clamp(36px,4.6vw,68px)] leading-[1] text-paper">
+              Coverage <span className="italic text-gold-grad">since 2019</span>
             </h2>
-          </AnimatedSection>
-
-          <StaggerContainer className="space-y-4" staggerDelay={0.08}>
-            {localMedia.map((item) => (
-              <StaggerItem key={item.title}>
-                <a
-                  href={item.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block border border-gold/10 hover:border-gold/30 transition-all duration-300 group"
-                >
-                  <div className="flex flex-col md:flex-row">
-                    <div
-                      className={`${item.accent} w-full md:w-1.5 h-1.5 md:h-auto shrink-0`}
-                    />
-                    <div className="p-6 md:p-8 flex-1">
-                      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-                        <div className="flex-1">
-                          <div className="flex flex-wrap items-center gap-3 mb-2">
-                            <span className="text-ivory text-xs font-semibold uppercase tracking-wider bg-white/10 px-2.5 py-0.5">
-                              {item.sourceTag}
-                            </span>
-                            {item.date && (
-                              <span className="text-silver/50 text-xs">
-                                {item.date}
-                              </span>
-                            )}
-                          </div>
-                          <h3 className="text-lg font-heading text-ivory group-hover:text-gold transition-colors mb-2">
-                            {item.title}
-                          </h3>
-                          <p className="text-silver text-sm leading-relaxed">
-                            {item.description}
-                          </p>
-                        </div>
-                        <span className="text-gold/30 text-sm group-hover:text-gold transition-colors shrink-0 hidden md:block">
-                          Read →
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </a>
-              </StaggerItem>
-            ))}
-          </StaggerContainer>
-        </div>
-      </section>
-
-      {/* Community Features */}
-      <section className="py-20">
-        <div className="max-w-6xl mx-auto px-6">
-          <AnimatedSection className="mb-16">
-            <p className="text-gold text-sm uppercase tracking-[0.3em] mb-4">
-              Community
-            </p>
-            <h2 className="text-3xl md:text-4xl font-heading text-ivory">
-              Community Features
-            </h2>
-          </AnimatedSection>
-
-          <StaggerContainer className="grid md:grid-cols-2 gap-6">
-            {communityFeatures.map((item) => (
-              <StaggerItem key={item.title}>
-                <a
-                  href={item.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block border border-gold/10 hover:border-gold/30 p-8 transition-all duration-300 group h-full"
-                >
-                  <div className="flex items-center gap-3 mb-4">
-                    <span className="text-gold/60 text-xs uppercase tracking-wider">
-                      {item.source}
+          </Reveal>
+          <ul className="mt-12 border-t border-white/[.07]">
+            {press.map((p, i) => (
+              <Reveal key={p.url} delay={Math.min(i, 6) * 0.03}>
+                <li className="border-b border-white/[.07]">
+                  <a href={p.url} target="_blank" rel="noopener noreferrer" className="group grid gap-3 py-7 md:grid-cols-12 md:gap-8">
+                    <span className="md:col-span-3">
+                      <span className="block font-display text-[22px] italic leading-none text-gold-hi">{p.source}</span>
+                      {p.date && <span className="mt-2 block font-mono text-[11px] uppercase tracking-[.18em] text-dim">{p.date}</span>}
                     </span>
-                    {item.date && (
-                      <>
-                        <span className="text-gold/20">·</span>
-                        <span className="text-silver/50 text-xs">
-                          {item.date}
-                        </span>
-                      </>
-                    )}
-                  </div>
-                  <h3 className="text-lg font-heading text-ivory group-hover:text-gold transition-colors mb-3">
-                    {item.title}
-                  </h3>
-                  <p className="text-silver text-sm leading-relaxed mb-4">
-                    {item.description}
-                  </p>
-                  <span className="text-gold/40 text-sm group-hover:text-gold transition-colors">
-                    View Feature →
+                    <span className="md:col-span-9">
+                      <span className="block text-[clamp(18px,1.6vw,22px)] leading-snug text-paper transition group-hover:text-gold-hi">
+                        {p.title} <span aria-hidden className="text-gold">↗</span>
+                      </span>
+                      <span className="mt-2 block max-w-[760px] text-[14.5px] leading-relaxed text-mute">{p.description}</span>
+                    </span>
+                  </a>
+                </li>
+              </Reveal>
+            ))}
+          </ul>
+
+          <p className="mt-16 font-mono text-[11px] uppercase tracking-[.22em] text-dim">In the community</p>
+          <div className="mt-6 grid gap-5 md:grid-cols-2">
+            {communityFeatures.map((c) => (
+              <Reveal key={c.url}>
+                <a href={c.url} target="_blank" rel="noopener noreferrer" className="group block h-full rounded-[20px] border border-white/[.07] p-6 transition hover:border-gold/40">
+                  <span className="font-mono text-[11px] uppercase tracking-[.18em] text-gold">
+                    {c.source}
+                    {c.date && ` · ${c.date}`}
                   </span>
+                  <span className="mt-3 block font-display text-[26px] leading-[1.05] text-paper transition group-hover:text-gold-hi">{c.title}</span>
+                  <span className="mt-3 block text-[14px] leading-relaxed text-mute">{c.description}</span>
                 </a>
-              </StaggerItem>
+              </Reveal>
             ))}
-          </StaggerContainer>
+          </div>
         </div>
       </section>
 
-      {/* Speaking Topics */}
-      <section className="py-20 bg-obsidian-light">
-        <div className="max-w-6xl mx-auto px-6">
-          <AnimatedSection className="text-center mb-16">
-            <p className="text-gold text-sm uppercase tracking-[0.3em] mb-4">
-              Speaking
-            </p>
-            <h2 className="text-3xl md:text-4xl font-heading text-ivory mb-6">
-              Available Speaking Topics
+      <section className="border-t border-white/[.06] bg-ink-2/40 py-24">
+        <div className="mx-auto grid max-w-[1400px] gap-12 px-5 md:px-8 lg:grid-cols-12">
+          <Reveal className="lg:col-span-5">
+            <p className="eyebrow mb-5">Speaking</p>
+            <h2 className="font-display text-[clamp(36px,4.6vw,68px)] leading-[1] text-paper">
+              Talks for rooms that <span className="italic text-gold-grad">build things.</span>
             </h2>
-            <p className="text-silver max-w-2xl mx-auto">
-              Keynotes, panels, and workshops on systems design, workforce
-              architecture, AI, and liberation infrastructure.
-            </p>
-          </AnimatedSection>
-
-          <StaggerContainer className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {speakingTopics.map((topic) => (
-              <StaggerItem key={topic.title}>
-                <div className="border border-gold/10 hover:border-gold/30 p-6 transition-all duration-300 group h-full">
-                  <h3 className="text-ivory font-heading text-lg mb-3 group-hover:text-gold transition-colors">
-                    {topic.title}
-                  </h3>
-                  <p className="text-silver text-sm leading-relaxed">
-                    {topic.desc}
-                  </p>
-                </div>
-              </StaggerItem>
+            <Link href="/contact" className="mt-8 inline-flex rounded-full bg-gold px-6 py-3 text-[14.5px] font-medium text-ink transition hover:bg-gold-hi">
+              Book a talk
+            </Link>
+          </Reveal>
+          <ol className="lg:col-span-7">
+            {TALKS.map((t, i) => (
+              <Reveal key={t.title} delay={i * 0.05}>
+                <li className="flex gap-6 border-b border-white/[.07] py-6">
+                  <span className="font-mono text-[12px] text-gold">0{i + 1}</span>
+                  <span>
+                    <span className="block font-display text-[26px] leading-[1.05] text-paper">{t.title}</span>
+                    <span className="mt-2 block text-[14.5px] leading-relaxed text-mute">{t.line}</span>
+                  </span>
+                </li>
+              </Reveal>
             ))}
-          </StaggerContainer>
+          </ol>
         </div>
-      </section>
-
-      {/* CTA */}
-      <section className="py-24">
-        <AnimatedSection className="max-w-4xl mx-auto px-6 text-center">
-          <h2 className="text-3xl md:text-4xl font-heading text-ivory mb-6">
-            Book a Speaking Engagement
-          </h2>
-          <p className="text-silver max-w-xl mx-auto mb-10">
-            Available for keynotes, panels, workshops, and media interviews.
-            Let&apos;s talk about systems, liberation, and building
-            infrastructure that lasts.
-          </p>
-          <Link
-            href="/contact"
-            className="inline-block px-10 py-4 bg-gold text-obsidian font-semibold text-sm uppercase tracking-wider hover:bg-gold-light transition-colors"
-          >
-            Get in Touch
-          </Link>
-        </AnimatedSection>
       </section>
     </>
   );

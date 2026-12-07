@@ -1,204 +1,109 @@
 @import "tailwindcss";
 
 @theme {
-  --color-gold: #C8A35F;
-  --color-gold-light: #D4B577;
-  --color-obsidian: #0A0A0A;
-  --color-obsidian-light: #1A1A1A;
-  --color-slate: #2A2A2A;
-  --color-silver: #B0B0B0;
-  --color-ivory: #F5F0E8;
-  --color-ivory-dark: #E8E0D0;
-  --color-holo: #4FD8E8;
-  --color-holo-deep: #2BB8C8;
-  --font-heading: "Georgia", serif;
-  --font-body: "Inter", system-ui, sans-serif;
+  /* The Loop palette: warm near-black with a navy undertone, Mindful gold */
+  --color-ink: #0b0a0e;
+  --color-ink-2: #121018;
+  --color-ink-3: #1a1722;
+  --color-line: #2a2632;
+  --color-navy: #23202a;
+  --color-paper: #f4efe6;
+  --color-mute: #a39b8f;
+  --color-dim: #6f685f;
+  --color-gold: #c9a46a;
+  --color-gold-hi: #e8cf9f;
+  --color-gold-lo: #947e61;
+  --color-gold-deep: #6f5a3f;
+
+  /* kept for the older inner pages until they are restyled */
+  --color-gold-light: #d4b577;
+  --color-obsidian: #0b0a0e;
+  --color-obsidian-light: #1a1722;
+  --color-slate: #2a2632;
+  --color-silver: #b0aaa0;
+  --color-ivory: #f4efe6;
+  --color-ivory-dark: #e8e0d0;
+  --color-holo: #c9a46a;
+  --color-holo-deep: #947e61;
+
+  --font-display: var(--font-instrument), "Times New Roman", serif;
+  --font-heading: var(--font-instrument), Georgia, serif;
+  --font-body: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-mono-jb), ui-monospace, monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 html {
-  scroll-behavior: smooth;
+  background: var(--color-ink);
+  color-scheme: dark;
 }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
 
 body {
   font-family: var(--font-body);
-  background-color: var(--color-obsidian);
-  color: var(--color-ivory);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-heading);
-}
+h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 400; }
 
-::selection {
-  background-color: var(--color-gold);
-  color: var(--color-obsidian);
-}
+::selection { background: var(--color-gold); color: var(--color-ink); }
 
-/* Focus states for accessibility */
-*:focus-visible {
-  outline: 2px solid var(--color-gold);
-  outline-offset: 2px;
-}
+*:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; border-radius: 4px; }
 
-/* Subtle gold underline animation */
-.gold-underline {
-  position: relative;
-  display: inline-block;
-}
-.gold-underline::after {
-  content: '';
-  position: absolute;
-  bottom: -2px;
-  left: 0;
-  width: 0;
-  height: 2px;
-  background-color: var(--color-gold);
-  transition: width 0.3s ease;
-}
-.gold-underline:hover::after {
-  width: 100%;
-}
-
-/* Metric counter animation */
-@keyframes countUp {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-.animate-count {
-  animation: countUp 0.6s ease-out forwards;
-}
-
-/* Subtle shimmer for hero backgrounds */
-@keyframes shimmer {
-  0% { opacity: 0.03; }
-  50% { opacity: 0.07; }
-  100% { opacity: 0.03; }
-}
-.hero-shimmer {
-  animation: shimmer 8s ease-in-out infinite;
-}
-
-/* Smooth page transitions */
-main {
-  animation: fadeIn 0.4s ease-out;
-}
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-/* ---- Holographic layer ---- */
-
-/* Faint cyan scanlines over the whole page — sells the "projection" feel */
-.holo-scanlines::after {
+/* film grain over everything, very light */
+.grain::after {
   content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 40;
-  background: repeating-linear-gradient(
-    to bottom,
-    rgba(79, 216, 232, 0.035) 0px,
-    rgba(79, 216, 232, 0.035) 1px,
-    transparent 1px,
-    transparent 3px
-  );
-  mix-blend-mode: screen;
-  animation: scanmove 9s linear infinite;
+  position: fixed; inset: -50%;
+  pointer-events: none; z-index: 60;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  opacity: .045;
+  animation: grain 1.2s steps(6) infinite;
 }
-@keyframes scanmove {
-  from { background-position: 0 0; }
-  to { background-position: 0 6px; }
+@keyframes grain {
+  0% { transform: translate(0,0) } 20% { transform: translate(-3%,2%) } 40% { transform: translate(2%,-3%) }
+  60% { transform: translate(-2%,-1%) } 80% { transform: translate(3%,3%) } 100% { transform: translate(0,0) }
 }
 
-/* Glassmorphic HUD panel */
-/* Backdrop blur applied via Tailwind utility (backdrop-blur-md) on the element,
-   because Tailwind v4's Lightning CSS strips a hand-written backdrop-filter here. */
-.holo-glass {
-  background: rgba(16, 16, 16, 0.42);
-  border: 1px solid rgba(200, 163, 95, 0.22);
-  box-shadow:
-    0 0 0 1px rgba(79, 216, 232, 0.06) inset,
-    0 8px 40px rgba(0, 0, 0, 0.45);
+.text-gold-grad {
+  background: linear-gradient(100deg, #f2dcb0 0%, #c9a46a 38%, #e8cf9f 62%, #947e61 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 
-/* HUD corner brackets on a positioned container */
-.holo-corners::before,
-.holo-corners::after {
-  content: "";
-  position: absolute;
-  width: 18px;
-  height: 18px;
-  border: 1px solid var(--color-holo);
-  opacity: 0.7;
-  pointer-events: none;
-}
-.holo-corners::before {
-  top: -1px;
-  left: -1px;
-  border-right: none;
-  border-bottom: none;
-}
-.holo-corners::after {
-  bottom: -1px;
-  right: -1px;
-  border-left: none;
-  border-top: none;
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11.5px; letter-spacing: .22em; text-transform: uppercase;
+  color: var(--color-gold);
 }
 
-/* Animated gold→holo sheen for headings */
-.holo-text {
-  background: linear-gradient(
-    100deg,
-    var(--color-gold) 0%,
-    var(--color-ivory) 35%,
-    var(--color-holo) 55%,
-    var(--color-gold) 80%
-  );
-  background-size: 220% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-  animation: holoSheen 10s linear infinite;
+.hairline { height: 1px; background: linear-gradient(90deg, transparent, rgba(201,164,106,.45), transparent); }
+
+/* cursor-following spotlight used by cards */
+.spot { position: relative; isolation: isolate; }
+.spot::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1; pointer-events: none;
+  background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 50%), rgba(201,164,106,.14), transparent 45%);
+  opacity: 0; transition: opacity .4s;
 }
-@keyframes holoSheen {
-  from { background-position: 0% center; }
-  to { background-position: 220% center; }
-}
+.spot:hover::before { opacity: 1; }
+
+.marquee { display: flex; width: max-content; animation: marquee 48s linear infinite; }
+@keyframes marquee { to { transform: translateX(-50%); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .holo-scanlines::after,
-  .holo-text { animation: none; }
+  .grain::after, .marquee { animation: none; }
+  html { scroll-behavior: auto; }
 }
 
-/* Pages embedded inside the hub panel were built full-screen — trim the
-   first section's top nav-padding so it sits nicely in the panel. */
-.hub-embed section:first-of-type {
-  padding-top: 2.5rem;
-}
-
-/* Hub panel choreography — emerge/scale from the focused node */
-.hub-panel {
-  transition:
-    opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity, transform;
-}
-.hub-panel-hidden {
-  opacity: 0;
-  transform: scale(0.88) translateY(16px);
-}
-.hub-panel-shown {
-  opacity: 1;
-  transform: scale(1) translateY(0);
-}
-@media (prefers-reduced-motion: reduce) {
-  .hub-panel {
-    transition: opacity 0.3s ease;
-  }
-  .hub-panel-hidden,
-  .hub-panel-shown {
-    transform: none;
-  }
-}
+/* ---- legacy helpers used by the older inner pages ---- */
+.gold-underline { position: relative; display: inline-block; }
+.gold-underline::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 2px; background-color: var(--color-gold); transition: width .3s ease; }
+.gold-underline:hover::after { width: 100%; }
+@keyframes countUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.animate-count { animation: countUp .6s ease-out forwards; }
+@keyframes shimmer { 0% { opacity: .03 } 50% { opacity: .07 } 100% { opacity: .03 } }
+.hero-shimmer { animation: shimmer 8s ease-in-out infinite; }
